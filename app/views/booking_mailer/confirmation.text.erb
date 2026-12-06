@@ -1,0 +1,11 @@
+Booking Confirmed!
+
+Hi <%= @customer.full_name %>,
+
+Your reservation at <%= @space.name %> (<%= @space.full_address %>) is confirmed.
+Check-in: <%= @booking.start_time.strftime("%a, %d %b %Y at %H:%M") %>
+Check-out: <%= @booking.end_time.strftime("%a, %d %b %Y at %H:%M") %>
+Guests: <%= @booking.guests_count %>
+Total Paid: <%= @space.currency %> <%= number_with_precision(@booking.total_amount, precision: 2) %>
+
+Thank you for booking with SpaceHub.

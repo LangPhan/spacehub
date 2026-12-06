@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <body style="font-family: Arial, sans-serif; color: #1e293b; line-height: 1.5;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px;">
+      <h2 style="color: #0f3d5e; margin-top: 0;">Booking Confirmed!</h2>
+      <p>Hi <%= @customer.full_name %>,</p>
+      <p>Your reservation at <strong><%= @space.name %></strong> has been confirmed and paid.</p>
+      <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+        <tr>
+          <td style="padding: 8px 0; color: #64748b;">Location</td>
+          <td style="padding: 8px 0; font-weight: bold;"><%= @space.full_address %></td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0; color: #64748b;">Check-in</td>
+          <td style="padding: 8px 0;"><%= @booking.start_time.strftime("%a, %d %b %Y at %H:%M") %></td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0; color: #64748b;">Check-out</td>
+          <td style="padding: 8px 0;"><%= @booking.end_time.strftime("%a, %d %b %Y at %H:%M") %></td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0; color: #64748b;">Guests</td>
+          <td style="padding: 8px 0;"><%= @booking.guests_count %></td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0; color: #64748b;">Total Paid</td>
+          <td style="padding: 8px 0; font-weight: bold; color: #0d9488;"><%= @space.currency %> <%= number_with_precision(@booking.total_amount, precision: 2) %></td>
+        </tr>
+      </table>
+      <p style="font-size: 13px; color: #64748b;">Thank you for booking with SpaceHub.</p>
+    </div>
+  </body>
+</html>
