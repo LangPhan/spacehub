@@ -1,0 +1,47 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow rounded-4 overflow-hidden">
+        <div class="bg-primary text-white p-4">
+          <div class="d-flex justify-content-between align-items-center">
+            <h1 class="h4 fw-bold mb-0">
+              <i class="bi bi-stripe me-2" aria-hidden="true"></i>Stripe Checkout (Demo Mode)
+            </h1>
+            <span class="badge bg-secondary">Session <%= @booking.stripe_session_id&.truncate(18) %></span>
+          </div>
+          <p class="small text-white-50 mb-0 mt-1">
+            Running without a live <code>STRIPE_SECRET_KEY</code>. Completing this simulated checkout triggers the identical idempotent payment confirmation &amp; Sidekiq email pipeline.
+          </p>
+        </div>
+
+        <div class="card-body p-4">
+          <div class="mb-3 pb-3 border-bottom">
+            <div class="small text-muted">Space</div>
+            <div class="fw-bold fs-5"><%= @booking.space.name %></div>
+            <div class="small text-muted">
+              <%= @booking.start_time.strftime("%d %b %Y %H:%M") %> – <%= @booking.end_time.strftime("%H:%M") %> · <%= @booking.guests_count %> guests
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mb-2 small">
+            <span class="text-muted">Subtotal</span>
+            <span><%= format_money(@booking.subtotal, @booking.space.currency) %></span>
+          </div>
+          <div class="d-flex justify-content-between mb-2 small">
+            <span class="text-muted">Service fee + GST</span>
+            <span><%= format_money(@booking.service_fee + @booking.tax_amount, @booking.space.currency) %></span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-3 mb-4">
+            <span>Amount Due</span>
+            <span class="text-primary"><%= format_money(@booking.total_amount, @booking.space.currency) %></span>
+          </div>
+
+          <div class="d-grid gap-2">
+            <%= button_to "Pay #{format_money(@booking.total_amount, @booking.space.currency)} Now (Simulated)", simulate_payment_booking_path(@booking), method: :post, class: "btn btn-success btn-lg fw-semibold" %>
+            <%= link_to "Return to Booking Details", booking_path(@booking), class: "btn btn-outline-secondary" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

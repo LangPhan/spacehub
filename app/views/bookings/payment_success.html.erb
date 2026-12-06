@@ -1,0 +1,27 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+        <div class="mb-3">
+          <i class="bi bi-check-circle-fill display-3 text-success" aria-hidden="true"></i>
+        </div>
+        <h1 class="h3 fw-bold mb-2">Reservation Confirmed!</h1>
+        <p class="text-muted mb-4">
+          Booking <strong>#<%= @booking.id %></strong> for <strong><%= @booking.space.name %></strong> is <%= @booking.status %> (<%= @booking.payment_status %>).
+          A confirmation receipt has been dispatched via Sidekiq background worker.
+        </p>
+
+        <div class="bg-light rounded-3 p-3 border text-start small mb-4">
+          <div><strong>Schedule:</strong> <%= @booking.start_time.strftime("%a, %d %b %Y %H:%M") %> – <%= @booking.end_time.strftime("%H:%M") %></div>
+          <div><strong>Total Paid:</strong> <%= format_money(@booking.total_amount, @booking.space.currency) %></div>
+          <div><strong>Payment Ref:</strong> <code><%= @booking.stripe_payment_intent_id || @booking.stripe_session_id %></code></div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-2">
+          <%= link_to "View Booking", booking_path(@booking), class: "btn btn-primary" %>
+          <%= link_to "Explore More Spaces", spaces_path, class: "btn btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

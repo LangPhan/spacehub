@@ -1,0 +1,65 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">My Bookings</h1>
+      <p class="text-muted mb-0">Manage your reservations, complete pending checkouts, or cancel upcoming sessions.</p>
+    </div>
+    <%= link_to "Explore Spaces", spaces_path, class: "btn btn-primary btn-sm" %>
+  </div>
+
+  <% if @bookings.any? %>
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Booking</th>
+              <th>Space</th>
+              <th>Schedule</th>
+              <th>Guests</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @bookings.each do |booking| %>
+              <tr>
+                <td class="fw-semibold">#<%= booking.id %></td>
+                <td>
+                  <%= link_to booking.space.name, space_path(booking.space), class: "fw-semibold text-decoration-none" %>
+                  <div class="small text-muted"><%= booking.space.city %></div>
+                </td>
+                <td class="small">
+                  <div><%= booking.start_time.strftime("%d %b %Y") %></div>
+                  <div class="text-muted"><%= booking.start_time.strftime("%H:%M") %> – <%= booking.end_time.strftime("%H:%M") %> (<%= booking.duration_hours %>h)</div>
+                </td>
+                <td><%= booking.guests_count %></td>
+                <td class="fw-semibold"><%= format_money(booking.total_amount, booking.space.currency) %></td>
+                <td><span class="badge <%= booking_status_badge(booking.status) %>"><%= booking.status.humanize %></span></td>
+                <td><span class="badge <%= payment_status_badge(booking.payment_status) %>"><%= booking.payment_status.humanize %></span></td>
+                <td class="text-end">
+                  <div class="d-inline-flex gap-1">
+                    <%= link_to "View", booking_path(booking), class: "btn btn-sm btn-outline-secondary" %>
+                    <% if booking.pending? && booking.unpaid? %>
+                      <%= link_to "Pay Now", checkout_booking_path(booking), class: "btn btn-sm btn-primary" %>
+                    <% end %>
+                    <% if booking.cancellable? %>
+                      <%= button_to "Cancel", cancel_booking_path(booking), method: :patch, class: "btn btn-sm btn-outline-danger", form: { data: { turbo_confirm: "Cancel booking ##{booking.id}?" } } %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-4 d-flex justify-content-center">
+      <%== pagy_bootstrap_nav(@pagy) if @pagy.pages > 1 %>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state", icon: "bi-calendar-x", title: "No bookings yet", description: "Explore workspaces in Singapore and Vietnam to make your first reservation.", cta_label: "Browse Spaces", cta_path: spaces_path %>
+  <% end %>
+</div>
