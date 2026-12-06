@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-label="SpaceHub workspace preview">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f3d5e"/>
+      <stop offset="60%" stop-color="#165a72"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <circle cx="1020" cy="120" r="180" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="160" cy="490" r="140" fill="#ffffff" fill-opacity="0.05"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2">
+    <rect x="80" y="90" width="1040" height="420" rx="20"/>
+    <line x1="80" y1="160" x2="1120" y2="160"/>
+  </g>
+  <text x="600" y="295" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="700">SpaceHub</text>
+  <text x="600" y="345" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, -apple-system, sans-serif" font-size="22">Curated Coworking &amp; Event Spaces</text>
+</svg>

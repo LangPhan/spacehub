@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /host/
+Disallow: /bookings/
+Disallow: /api/
+
+Sitemap: /sitemap.xml
