@@ -1,0 +1,83 @@
+plugins:
+  - rubocop-rails
+  - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.3
+  Exclude:
+    - "bin/**/*"
+    - "db/schema.rb"
+    - "db/migrate/**/*"
+    - "node_modules/**/*"
+    - "vendor/**/*"
+    - "tmp/**/*"
+
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "config/routes.rb"
+    - "config/environments/*"
+    - "db/seeds.rb"
+
+Metrics/MethodLength:
+  Max: 25
+  Exclude:
+    - "db/seeds.rb"
+    - "app/serializers/**/*"
+
+Metrics/AbcSize:
+  Max: 28
+  Exclude:
+    - "db/seeds.rb"
+    - "app/serializers/**/*"
+
+Metrics/ClassLength:
+  Max: 160
+
+Layout/LineLength:
+  Max: 135
+  AllowedPatterns: ['\A#']
+  Exclude:
+    - "db/seeds.rb"
+
+Rails/I18nLocaleTexts:
+  Enabled: false
+
+Rails/Output:
+  Exclude:
+    - "db/seeds.rb"
+
+Rails/ApplicationController:
+  Exclude:
+    - "app/controllers/api/v1/base_controller.rb"
+
+Rails/LexicallyScopedActionFilter:
+  Exclude:
+    - "app/controllers/users/registrations_controller.rb"
+
+Rails/SkipsModelValidations:
+  Exclude:
+    - "app/models/space.rb"
+    - "spec/jobs/expire_unpaid_bookings_job_spec.rb"
+
+RSpec/ExampleLength:
+  Max: 20
+
+RSpec/MultipleExpectations:
+  Max: 5
+
+RSpec/NestedGroups:
+  Max: 4
+
+RSpec/MultipleMemoizedHelpers:
+  Max: 8

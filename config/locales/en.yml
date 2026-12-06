@@ -1,0 +1,25 @@
+en:
+  app_name: "SpaceHub"
+  tagline: "Book inspiring coworking, meeting & event spaces across Singapore and Southeast Asia."
+  unauthorized: "You are not authorized to perform that action."
+  spaces:
+    categories:
+      coworking: "Coworking"
+      meeting_room: "Meeting Room"
+      event_hall: "Event Hall"
+      studio: "Creative Studio"
+    statuses:
+      draft: "Draft"
+      published: "Published"
+      archived: "Archived"
+  bookings:
+    statuses:
+      pending: "Pending Payment"
+      confirmed: "Confirmed"
+      cancelled: "Cancelled"
+      completed: "Completed"
+    payment_statuses:
+      unpaid: "Unpaid"
+      paid: "Paid"
+      refunded: "Refunded"
+      failed: "Failed"

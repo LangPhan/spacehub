@@ -1,0 +1,24 @@
+# Ignore bundler config & temp files
+/.bundle/
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Node & compiled assets
+/node_modules/
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/fonts/*
+!/public/fonts/.keep
+
+# Uploaded files in dev/test
+/public/uploads/*
+!/public/uploads/.keep
+
+# Coverage & environment
+/coverage/
+.env
+.env.local
+*.pid
+*.DS_Store
