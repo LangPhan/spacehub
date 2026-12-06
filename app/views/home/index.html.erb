@@ -1,0 +1,97 @@
+<section class="hero-gradient text-white py-5">
+  <div class="container py-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="badge bg-secondary mb-3 px-3 py-2">Singapore &amp; Southeast Asia Workspace Network</span>
+        <h1 class="display-5 fw-bold mb-3">Book Inspiring Spaces by the Hour</h1>
+        <p class="lead text-white-50 mb-4">
+          Instant availability, transparent SGD pricing, and proximity-based discovery across Marina Bay, Orchard, Ho Chi Minh City, and Hanoi.
+        </p>
+
+        <%= form_with url: spaces_path, method: :get, local: true, class: "bg-white p-2 rounded-4 shadow-lg" do %>
+          <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <label for="hero-q" class="visually-hidden">Search workspace or district</label>
+              <input id="hero-q" type="search" name="q" class="form-control border-0" placeholder="Search Marina Bay, studio, boardroom...">
+            </div>
+            <div class="col-md-4">
+              <label for="hero-city" class="visually-hidden">City</label>
+              <select id="hero-city" name="city" class="form-select border-0">
+                <option value="all">All Cities</option>
+                <% @city_counts.each_key do |city| %>
+                  <option value="<%= city %>"><%= city %></option>
+                <% end %>
+              </select>
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="submit" class="btn btn-primary fw-semibold">
+                <i class="bi bi-search me-1" aria-hidden="true"></i>Find Space
+              </button>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="bg-white bg-opacity-10 rounded-4 p-4 border border-white border-opacity-10">
+              <div class="display-6 fw-bold"><%= @stats[:spaces_count] %>+</div>
+              <div class="small text-white-50">Verified Venues</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="bg-white bg-opacity-10 rounded-4 p-4 border border-white border-opacity-10">
+              <div class="display-6 fw-bold"><%= @stats[:cities_count] %></div>
+              <div class="small text-white-50">Regional Hubs</div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="bg-white bg-opacity-10 rounded-4 p-4 border border-white border-opacity-10 d-flex justify-content-between align-items-center">
+              <div>
+                <div class="h4 fw-bold mb-0"><%= @stats[:bookings_count] %>+ Completed &amp; Confirmed</div>
+                <div class="small text-white-50">Real-time lock-protected slot booking &amp; Stripe checkout</div>
+              </div>
+              <i class="bi bi-shield-check fs-1 text-secondary" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <h2 class="h3 fw-bold mb-1">Featured Workspaces &amp; Studios</h2>
+      <p class="text-muted mb-0">Top-rated venues cached in Redis for sub-millisecond homepage rendering.</p>
+    </div>
+    <%= link_to spaces_path, class: "btn btn-outline-primary btn-sm" do %>
+      View All Spaces <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+    <% end %>
+  </div>
+
+  <div class="row g-4">
+    <%= render partial: "shared/space_card", collection: @featured_spaces, as: :space %>
+  </div>
+</section>
+
+<section class="bg-white border-top py-5">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-4 text-center">Explore by Regional Hub</h2>
+    <div class="row g-3 justify-content-center">
+      <% @city_counts.each do |city, count| %>
+        <div class="col-6 col-md-3">
+          <%= link_to spaces_path(city: city), class: "card border shadow-sm text-decoration-none text-dark h-100 space-card rounded-4" do %>
+            <div class="card-body text-center p-4">
+              <i class="bi bi-geo-alt-fill fs-3 text-secondary" aria-hidden="true"></i>
+              <h3 class="h6 fw-bold mt-2 mb-1"><%= city %></h3>
+              <span class="badge text-bg-light border"><%= count %> <%= "space".pluralize(count) %></span>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

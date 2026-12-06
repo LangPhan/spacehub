@@ -1,0 +1,122 @@
+<%= content_tag(:script, json_escape(space_json_ld(@space)), { type: "application/ld+json" }, false) %>
+
+<div class="container py-4">
+  <nav aria-label="Breadcrumb" class="mb-3">
+    <ol class="breadcrumb small">
+      <li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
+      <li class="breadcrumb-item"><%= link_to "Spaces", spaces_path %></li>
+      <li class="breadcrumb-item active" aria-current="page"><%= @space.name %></li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <img src="<%= @space.image_url(:hero) %>" alt="<%= @space.name %>" class="space-hero-img">
+        <div class="card-body p-4">
+          <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+            <span class="badge bg-primary"><%= @space.category_label %></span>
+            <span class="badge text-bg-light border">
+              <i class="bi bi-people me-1" aria-hidden="true"></i>Capacity: <%= @space.capacity %> guests
+            </span>
+            <span class="badge text-bg-light border">
+              <%= render "shared/rating_stars", rating: @space.average_rating %>
+            </span>
+          </div>
+
+          <h1 class="h2 fw-bold mb-2"><%= @space.name %></h1>
+          <p class="text-muted mb-3">
+            <i class="bi bi-geo-alt-fill text-secondary me-1" aria-hidden="true"></i>
+            <%= @space.full_address %>
+            <% if @space.latitude.present? && @space.longitude.present? %>
+              <span class="ms-2 small text-muted">
+                (<%= number_with_precision(@space.latitude, precision: 4) %>, <%= number_with_precision(@space.longitude, precision: 4) %>)
+              </span>
+            <% end %>
+          </p>
+
+          <p class="mb-4"><%= simple_format(@space.description) %></p>
+
+          <h2 class="h5 fw-bold mb-3">Included Amenities</h2>
+          <div class="row g-2 mb-3">
+            <% @space.amenities.each do |amenity| %>
+              <div class="col-sm-6 col-md-4">
+                <div class="p-2 px-3 bg-light rounded-3 border small d-flex align-items-center gap-2">
+                  <i class="bi <%= amenity.icon %> text-secondary" aria-hidden="true"></i>
+                  <span><%= amenity.name %></span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="pt-3 border-top small text-muted">
+            Hosted by <strong><%= @space.host.full_name %></strong>
+          </div>
+        </div>
+      </div>
+
+      <%# Reviews Section %>
+      <section class="card border-0 shadow-sm rounded-4 p-4" aria-label="Guest Reviews">
+        <h2 class="h4 fw-bold mb-3">Guest Reviews (<%= @reviews.size %>)</h2>
+
+        <% if user_signed_in? %>
+          <%= form_with model: [@space, @review], local: true, class: "bg-light p-3 rounded-3 border mb-4" do |f| %>
+            <h3 class="h6 fw-bold mb-2">Leave a Review</h3>
+            <div class="row g-2">
+              <div class="col-sm-4">
+                <%= f.label :rating, "Rating", class: "form-label small fw-semibold" %>
+                <%= f.select :rating, [["5 - Outstanding", 5], ["4 - Great", 4], ["3 - Good", 3], ["2 - Fair", 2], ["1 - Poor", 1]], {}, class: "form-select form-select-sm" %>
+              </div>
+              <div class="col-12">
+                <%= f.label :comment, "Your Experience", class: "form-label small fw-semibold" %>
+                <%= f.text_area :comment, rows: 2, class: "form-control form-control-sm", placeholder: "Share feedback on Wi-Fi speed, acoustic comfort, or host hospitality...", required: true, minlength: 10 %>
+              </div>
+              <div class="col-12">
+                <%= f.submit "Post Review", class: "btn btn-primary btn-sm" %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+
+        <% if @reviews.any? %>
+          <div class="vstack gap-3">
+            <% @reviews.each do |review| %>
+              <div class="border-bottom pb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <div>
+                    <strong><%= review.user.full_name %></strong>
+                    <span class="ms-2"><%= render "shared/rating_stars", rating: review.rating %></span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="small text-muted"><%= review.created_at.strftime("%d %b %Y") %></span>
+                    <% if can?(:destroy, review) %>
+                      <%= button_to "Delete", space_review_path(@space, review), method: :delete, class: "btn btn-link btn-sm text-danger p-0 text-decoration-none" %>
+                    <% end %>
+                  </div>
+                </div>
+                <p class="mb-0 small"><%= review.comment %></p>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-muted small mb-0">No reviews yet. Be the first guest to review this space!</p>
+        <% end %>
+      </section>
+    </div>
+
+    <div class="col-lg-4">
+      <div
+        data-react-component="BookingCalculator"
+        data-react-props="<%= {
+          spaceSlug: @space.slug,
+          hourlyRate: @space.hourly_rate.to_f,
+          currency: @space.currency,
+          capacity: @space.capacity,
+          signedIn: user_signed_in?,
+          signInUrl: new_user_session_path,
+          bookingCreateUrl: bookings_path
+        }.to_json %>"
+      ></div>
+    </div>
+  </div>
+</div>

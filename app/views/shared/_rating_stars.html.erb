@@ -1,0 +1,7 @@
+<% rounded = rating.to_f.round %>
+<span class="d-inline-flex align-items-center gap-1" aria-label="Rated <%= number_with_precision(rating, precision: 1) %> out of 5">
+  <% 1.upto(5) do |star| %>
+    <i class="bi <%= star <= rounded ? 'bi-star-fill text-warning' : 'bi-star text-muted' %> small" aria-hidden="true"></i>
+  <% end %>
+  <span class="small fw-semibold ms-1"><%= number_with_precision(rating, precision: 1) %></span>
+</span>

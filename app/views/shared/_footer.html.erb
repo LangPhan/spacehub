@@ -1,0 +1,21 @@
+<footer class="bg-white border-top mt-5 py-4">
+  <div class="container">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-6">
+        <div class="d-flex align-items-center gap-2 fw-bold text-primary">
+          <i class="bi bi-buildings-fill text-secondary" aria-hidden="true"></i>
+          <span>SpaceHub</span>
+        </div>
+        <p class="text-muted small mb-0 mt-1">
+          Curated Coworking, Meeting Rooms &amp; Event Spaces across Singapore &amp; Vietnam.
+        </p>
+      </div>
+      <div class="col-md-6 text-md-end small text-muted">
+        <%= link_to "Explore Spaces", spaces_path, class: "text-decoration-none text-muted me-3" %>
+        <%= link_to "API Health", api_v1_health_path, class: "text-decoration-none text-muted me-3" %>
+        <%= link_to "Sitemap", sitemap_path, class: "text-decoration-none text-muted" %>
+        <div class="mt-1">&copy; <%= Time.current.year %> SpaceHub Platform · Built with Ruby on Rails 7.2 &amp; MySQL 8</div>
+      </div>
+    </div>
+  </div>
+</footer>

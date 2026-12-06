@@ -1,0 +1,69 @@
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm" aria-label="Main navigation">
+    <div class="container">
+      <%= link_to root_path, class: "navbar-brand fw-bold d-flex align-items-center gap-2" do %>
+        <i class="bi bi-buildings-fill text-secondary" aria-hidden="true"></i>
+        <span>SpaceHub</span>
+      <% end %>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <%= link_to "Explore Spaces", spaces_path, class: "nav-link #{controller_name == 'spaces' ? 'active fw-semibold' : ''}" %>
+          </li>
+          <% if user_signed_in? %>
+            <li class="nav-item">
+              <%= link_to "My Bookings", bookings_path, class: "nav-link #{controller_path == 'bookings' ? 'active fw-semibold' : ''}" %>
+            </li>
+            <% if can?(:read, :host_dashboard) %>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Host Portal
+                </a>
+                <ul class="dropdown-menu">
+                  <li><%= link_to "Analytics Dashboard", host_dashboard_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "My Spaces", host_spaces_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Reservations", host_bookings_path, class: "dropdown-item" %></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><%= link_to "List New Space", new_host_space_path, class: "dropdown-item text-primary fw-semibold" %></li>
+                </ul>
+              </li>
+            <% end %>
+            <% if current_user.admin? %>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Admin
+                </a>
+                <ul class="dropdown-menu">
+                  <li><%= link_to "Platform Analytics", admin_dashboard_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Manage Users", admin_users_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Moderate Spaces", admin_spaces_path, class: "dropdown-item" %></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><%= link_to "Sidekiq Queues", "/admin/sidekiq", class: "dropdown-item", target: "_blank", rel: "noopener noreferrer" %></li>
+                </ul>
+              </li>
+            <% end %>
+          <% end %>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <% if user_signed_in? %>
+            <span class="badge bg-white bg-opacity-10 text-white border border-light border-opacity-25 px-3 py-2">
+              <i class="bi bi-person-circle me-1" aria-hidden="true"></i>
+              <%= current_user.full_name %>
+              <span class="badge text-bg-secondary ms-1"><%= current_user.display_role %></span>
+            </span>
+            <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "btn btn-outline-light btn-sm" %>
+          <% else %>
+            <%= link_to "Sign In", new_user_session_path, class: "btn btn-outline-light btn-sm" %>
+            <%= link_to "Get Started", new_user_registration_path, class: "btn btn-secondary btn-sm text-white fw-semibold" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

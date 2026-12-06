@@ -1,0 +1,25 @@
+<div class="container py-4">
+  <div class="mb-4">
+    <h1 class="h2 fw-bold mb-1">Explore Spaces</h1>
+    <p class="text-muted mb-0">Interactive React explorer powered by the Rails RESTful API (`/api/v1/spaces`) &amp; Geocoder proximity search.</p>
+  </div>
+
+  <div
+    data-react-component="SpaceExplorer"
+    data-react-props="<%= {
+      initialSpaces: @serialized_spaces,
+      initialMeta: @pagination_meta,
+      amenities: @amenities.map { |a| { id: a.id, name: a.name, icon: a.icon } },
+      cities: @cities,
+      initialFilters: @filter_params.to_h
+    }.to_json %>"
+  >
+    <%# SEO / progressive enhancement SSR fallback %>
+    <div class="row g-4">
+      <%= render partial: "shared/space_card", collection: @spaces, as: :space %>
+    </div>
+    <div class="mt-4 d-flex justify-content-center">
+      <%== pagy_bootstrap_nav(@pagy) if @pagy.pages > 1 %>
+    </div>
+  </div>
+</div>

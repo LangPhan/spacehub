@@ -1,0 +1,11 @@
+<div aria-live="polite" aria-atomic="true">
+  <% flash.each do |type, message| %>
+    <% next if message.blank? %>
+    <% alert_class = type.to_s == "alert" || type.to_s == "error" ? "alert-danger" : "alert-success" %>
+    <div class="alert <%= alert_class %> alert-dismissible fade show shadow-sm" role="alert">
+      <i class="bi <%= alert_class == 'alert-danger' ? 'bi-exclamation-circle-fill' : 'bi-check-circle-fill' %> me-2" aria-hidden="true"></i>
+      <%= message %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% end %>
+</div>

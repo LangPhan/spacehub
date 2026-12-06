@@ -1,0 +1,8 @@
+<div class="text-center py-5 bg-white rounded-4 border">
+  <i class="bi <%= icon %> display-4 text-muted" aria-hidden="true"></i>
+  <h2 class="h5 mt-3"><%= title %></h2>
+  <p class="text-muted small mb-3"><%= description %></p>
+  <% if local_assigns[:cta_label] && local_assigns[:cta_path] %>
+    <%= link_to cta_label, cta_path, class: "btn btn-primary btn-sm" %>
+  <% end %>
+</div>

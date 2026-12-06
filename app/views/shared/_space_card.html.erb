@@ -1,0 +1,37 @@
+<div class="col-md-6 col-lg-4">
+  <article class="card space-card h-100 shadow-sm rounded-4 overflow-hidden">
+    <div class="position-relative">
+      <img src="<%= space.image_url(:card) %>" alt="<%= space.name %> in <%= space.city %>" class="card-img-top space-card-img" loading="lazy">
+      <span class="badge bg-dark bg-opacity-75 position-absolute top-0 start-0 m-3">
+        <%= space.category_label %>
+      </span>
+    </div>
+    <div class="card-body d-flex flex-column">
+      <h3 class="h5 card-title fw-bold mb-1">
+        <%= link_to space.name, space_path(space), class: "text-decoration-none text-dark stretched-link" %>
+      </h3>
+      <p class="text-muted small mb-2">
+        <i class="bi bi-pin-map me-1" aria-hidden="true"></i>
+        <%= space.city %>, <%= space.country %> · Up to <%= space.capacity %> guests
+      </p>
+      <div class="mb-3">
+        <%= render "shared/rating_stars", rating: space.average_rating %>
+        <span class="text-muted small">(<%= space.bookings_count %> bookings)</span>
+      </div>
+      <div class="d-flex flex-wrap gap-1 mb-3">
+        <% space.amenities.first(3).each do |amenity| %>
+          <span class="badge text-bg-light border fw-normal">
+            <i class="bi <%= amenity.icon %> me-1" aria-hidden="true"></i><%= amenity.name %>
+          </span>
+        <% end %>
+      </div>
+      <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+        <div>
+          <span class="fs-5 fw-bold text-primary"><%= space.currency %> <%= space.hourly_rate.to_i %></span>
+          <span class="text-muted small">/ hour</span>
+        </div>
+        <span class="btn btn-sm btn-outline-primary">View Details</span>
+      </div>
+    </div>
+  </article>
+</div>
