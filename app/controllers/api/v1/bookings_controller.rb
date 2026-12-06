@@ -31,7 +31,7 @@ module Api
       end
 
       def cancel
-        booking = Booking.includes(:space).find(params[:id])
+        booking = Booking.includes(:space).find(params.expect(:id))
         authorize! :cancel, booking
 
         unless booking.cancellable?
@@ -47,7 +47,7 @@ module Api
       private
 
       def booking_params
-        params.require(:booking).permit(:space_slug, :start_time, :end_time, :guests_count, :notes)
+        params.expect(booking: %i[space_slug start_time end_time guests_count notes])
       end
     end
   end

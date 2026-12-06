@@ -1,6 +1,6 @@
 # SpaceHub — Coworking & Event Space Booking Platform
 
-**SpaceHub** is a production-structured **Ruby on Rails 7.2 + MySQL 8 + Redis/Sidekiq + Bootstrap 5 + React 18 Islands** marketplace designed to showcase end-to-end full-stack Rails engineering for Singapore & Southeast Asia workspace bookings.
+**SpaceHub** is a production-structured **Ruby on Rails 8.1 + MySQL 8 + Redis/Sidekiq + Bootstrap 5 + React 18 Islands** marketplace designed to showcase end-to-end full-stack Rails engineering for Singapore & Southeast Asia workspace bookings.
 
 ---
 
@@ -11,7 +11,7 @@ Browser (Bootstrap 5 ERB + React 18 Islands + Chartkick)
    │
    ├── HTML / Turbo / REST JSON (/api/v1/*)
    ▼
-Rails 7.2 + Puma (MVC + Service Objects + SQL Query Objects + CanCanCan)
+Rails 8.1 + Puma (MVC + Service Objects + SQL Query Objects + CanCanCan)
    │
    ├──► MySQL 8.0 (Foreign Keys, Composite Indexes, Row Locking via with_lock)
    ├──► Redis 7 (Fragment/Query Caching + Sidekiq Job Broker)
@@ -28,7 +28,7 @@ Rails 7.2 + Puma (MVC + Service Objects + SQL Query Objects + CanCanCan)
 
 | Area | Implementation in SpaceHub |
 | :--- | :--- |
-| **Core Rails 7.2 MVC** | RESTful & namespaced routes (`host/`, `admin/`, `api/v1/`, `webhooks/`), concerns (`Paginatable`), view helpers, reusable ERB partials (`_space_card`, `_kpi_card`, `_analytics_charts`). |
+| **Core Rails 8.1 MVC** | RESTful & namespaced routes (`host/`, `admin/`, `api/v1/`, `webhooks/`), concerns (`Paginatable`), view helpers, reusable ERB partials (`_space_card`, `_kpi_card`, `_analytics_charts`). |
 | **Frontend & React Islands** | Bootstrap 5 SCSS (`cssbundling-rails`), ES6+ modules, and 2 React 18 Islands (`SpaceExplorer` & `BookingCalculator`) bundled via `esbuild` (`jsbundling-rails`). |
 | **SQL & MySQL 8 Optimization** | Composite indexes (`[status, city, category]`, `[space_id, status, start_time, end_time]`), counter caches (`bookings_count`), `with_lock` concurrency guard against double-booking, `HAVING COUNT(DISTINCT ...)` multi-amenity filtering, `includes` N+1 elimination (verified with Bullet). |
 | **Authentication & RBAC** | `Devise` authentication (`Customer`, `Host`, `Admin`) + `CanCanCan` `Ability` authorization rules enforced across HTML & JSON endpoints. |

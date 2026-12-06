@@ -17,6 +17,4 @@ Rails.application.configure do
   config.action_mailer.default_url_options = { host: "www.example.com" }
 
   config.active_support.deprecation = :stderr
-  config.active_support.disallowed_deprecation = :raise
-  config.active_support.disallowed_deprecation_warnings = []
 end

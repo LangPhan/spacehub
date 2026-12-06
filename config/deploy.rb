@@ -6,7 +6,7 @@ set :branch, ENV.fetch("DEPLOY_BRANCH", "main")
 set :deploy_to, "/var/www/spacehub"
 
 set :rbenv_type, :user
-set :rbenv_ruby, "3.3.6"
+set :rbenv_ruby, "3.3.14"
 
 append :linked_files, ".env", "config/master.key"
 append :linked_dirs, "log", "tmp/pids", "tmp/cache", "tmp/sockets", "public/uploads", "public/assets"

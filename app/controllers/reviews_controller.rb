@@ -2,7 +2,7 @@ class ReviewsController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    @space = Space.find_by!(slug: params[:space_slug])
+    @space = Space.find_by!(slug: params.expect(:space_slug))
     @review = @space.reviews.new(review_params.merge(user: current_user))
     authorize! :create, @review
 
@@ -14,8 +14,8 @@ class ReviewsController < ApplicationController
   end
 
   def destroy
-    @space = Space.find_by!(slug: params[:space_slug])
-    @review = @space.reviews.find(params[:id])
+    @space = Space.find_by!(slug: params.expect(:space_slug))
+    @review = @space.reviews.find(params.expect(:id))
     authorize! :destroy, @review
     @review.destroy!
 
@@ -25,6 +25,6 @@ class ReviewsController < ApplicationController
   private
 
   def review_params
-    params.require(:review).permit(:rating, :comment)
+    params.expect(review: %i[rating comment])
   end
 end

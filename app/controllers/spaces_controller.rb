@@ -24,7 +24,7 @@ class SpacesController < ApplicationController
   end
 
   def show
-    @space = Space.includes(:host, :amenities, reviews: :user).find_by!(slug: params[:slug])
+    @space = Space.includes(:host, :amenities, reviews: :user).find_by!(slug: params.expect(:slug))
     authorize! :read, @space
 
     set_meta_tags(

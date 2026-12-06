@@ -10,7 +10,7 @@ module Host
     end
 
     def update
-      @booking = Booking.includes(:space).find(params[:id])
+      @booking = Booking.includes(:space).find(params.expect(:id))
       authorize! :update, @booking
 
       new_status = params[:status].to_s

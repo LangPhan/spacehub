@@ -6,7 +6,7 @@ module Admin
     end
 
     def update
-      @space = Space.find_by!(slug: params[:id])
+      @space = Space.find_by!(slug: params.expect(:id))
       new_status = params[:status].to_s
 
       unless Space.statuses.key?(new_status)

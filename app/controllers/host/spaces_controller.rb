@@ -51,7 +51,7 @@ module Host
     private
 
     def set_space
-      @space = Space.find_by!(slug: params[:slug])
+      @space = Space.find_by!(slug: params.expect(:slug))
       authorize! :manage, @space
     end
 
@@ -63,10 +63,10 @@ module Host
     end
 
     def space_params
-      params.require(:space).permit(
-        :name, :description, :category, :capacity, :hourly_rate, :currency,
-        :address, :city, :country, :latitude, :longitude, :cover_image, :status,
-        amenity_ids: []
+      params.expect(
+        space: [:name, :description, :category, :capacity, :hourly_rate, :currency,
+                :address, :city, :country, :latitude, :longitude, :cover_image, :status,
+                { amenity_ids: [] }]
       )
     end
   end

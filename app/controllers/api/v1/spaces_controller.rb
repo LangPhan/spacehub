@@ -16,7 +16,7 @@ module Api
       end
 
       def show
-        space = Space.includes(:host, :amenities).find_by!(slug: params[:slug])
+        space = Space.includes(:host, :amenities).find_by!(slug: params.expect(:slug))
         authorize! :read, space
 
         render json: {
@@ -25,7 +25,7 @@ module Api
       end
 
       def price_preview
-        space = Space.published.find_by!(slug: params[:slug])
+        space = Space.published.find_by!(slug: params.expect(:slug))
         result = Bookings::PricingCalculator.new(
           space: space,
           start_time: params[:start_time],

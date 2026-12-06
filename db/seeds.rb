@@ -323,7 +323,7 @@ seeded_spaces = spaces_catalog.each_with_index.map do |attrs, idx|
   space
 end
 
-if Booking.empty?
+unless Booking.exists?
   puts "Seeding historical & upcoming bookings..."
   28.times do |i|
     space = seeded_spaces[i % seeded_spaces.size]

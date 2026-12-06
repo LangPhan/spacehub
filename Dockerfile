@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ruby:3.3.6-slim
+FROM ruby:3.3.14-slim
 
 ARG NODE_MAJOR=22
 WORKDIR /rails

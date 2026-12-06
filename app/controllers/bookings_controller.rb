@@ -80,10 +80,10 @@ class BookingsController < ApplicationController
   private
 
   def set_booking
-    @booking = Booking.includes(:space, :customer).find(params[:id])
+    @booking = Booking.includes(:space, :customer).find(params.expect(:id))
   end
 
   def booking_params
-    params.require(:booking).permit(:space_slug, :start_time, :end_time, :guests_count, :notes)
+    params.expect(booking: %i[space_slug start_time end_time guests_count notes])
   end
 end

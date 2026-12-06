@@ -6,7 +6,7 @@ module Admin
     end
 
     def update
-      @user = User.find(params[:id])
+      @user = User.find(params.expect(:id))
       new_role = params[:role].to_s
 
       if @user == current_user
