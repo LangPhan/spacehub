@@ -1,0 +1,98 @@
+<%= form_with model: [:host, space], local: true, html: { multipart: true } do |f| %>
+  <% if space.errors.any? %>
+    <div class="alert alert-danger" role="alert">
+      <strong>Please fix the following errors:</strong>
+      <ul class="mb-0 mt-1">
+        <% space.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <div class="col-md-8">
+      <%= f.label :name, class: "form-label fw-semibold" %>
+      <%= f.text_field :name, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :category, class: "form-label fw-semibold" %>
+      <%= f.select :category, Space.categories.keys.map { |k| [k.humanize, k] }, {}, class: "form-select" %>
+    </div>
+
+    <div class="col-12">
+      <%= f.label :description, class: "form-label fw-semibold" %>
+      <%= f.text_area :description, rows: 3, class: "form-control" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :capacity, "Max Guests", class: "form-label fw-semibold" %>
+      <%= f.number_field :capacity, min: 1, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :hourly_rate, class: "form-label fw-semibold" %>
+      <%= f.number_field :hourly_rate, step: "0.01", min: 1, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :currency, class: "form-label fw-semibold" %>
+      <%= f.select :currency, %w[SGD USD VND], {}, class: "form-select" %>
+    </div>
+
+    <div class="col-md-6">
+      <%= f.label :address, class: "form-label fw-semibold" %>
+      <%= f.text_field :address, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-3">
+      <%= f.label :city, class: "form-label fw-semibold" %>
+      <%= f.text_field :city, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-3">
+      <%= f.label :country, class: "form-label fw-semibold" %>
+      <%= f.text_field :country, class: "form-control", required: true %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :latitude, "Latitude (optional — auto-geocoded)", class: "form-label small fw-semibold" %>
+      <%= f.number_field :latitude, step: "0.000001", class: "form-control" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :longitude, "Longitude (optional — auto-geocoded)", class: "form-label small fw-semibold" %>
+      <%= f.number_field :longitude, step: "0.000001", class: "form-control" %>
+    </div>
+
+    <div class="col-md-4">
+      <%= f.label :status, class: "form-label fw-semibold" %>
+      <%= f.select :status, Space.statuses.keys.map { |s| [s.humanize, s] }, {}, class: "form-select" %>
+    </div>
+
+    <div class="col-12">
+      <%= f.label :cover_image, "Cover Image (JPG/PNG/WebP)", class: "form-label fw-semibold" %>
+      <%= f.file_field :cover_image, accept: "image/jpeg,image/png,image/webp", class: "form-control" %>
+    </div>
+
+    <div class="col-12">
+      <span class="form-label fw-semibold d-block">Amenities</span>
+      <div class="row g-2">
+        <%= f.collection_check_boxes :amenity_ids, amenities, :id, :name do |b| %>
+          <div class="col-sm-6 col-md-4">
+            <div class="form-check">
+              <%= b.check_box class: "form-check-input" %>
+              <%= b.label class: "form-check-label small" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-12 d-flex justify-content-end gap-2 mt-4">
+      <%= link_to "Cancel", host_spaces_path, class: "btn btn-outline-secondary" %>
+      <%= f.submit class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>

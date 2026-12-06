@@ -1,0 +1,45 @@
+<div class="container py-4">
+  <h1 class="h2 fw-bold mb-4">Manage Users</h1>
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Joined</th>
+            <th class="text-end">Change Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td class="fw-semibold"><%= user.full_name %></td>
+              <td><%= user.email %></td>
+              <td><span class="badge text-bg-primary"><%= user.display_role %></span></td>
+              <td class="small text-muted"><%= user.created_at.strftime("%d %b %Y") %></td>
+              <td class="text-end">
+                <% if user != current_user %>
+                  <%= form_with url: admin_user_path(user), method: :patch, local: true, class: "d-inline-flex gap-2 align-items-center" do %>
+                    <select name="role" class="form-select form-select-sm" style="width: auto;" aria-label="Role for <%= user.full_name %>">
+                      <% User.roles.each_key do |r| %>
+                        <option value="<%= r %>" <%= "selected" if user.role == r %>><%= r.humanize %></option>
+                      <% end %>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                  <% end %>
+                <% else %>
+                  <span class="small text-muted">Current Admin</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="mt-4 d-flex justify-content-center">
+    <%== pagy_bootstrap_nav(@pagy) if @pagy.pages > 1 %>
+  </div>
+</div>

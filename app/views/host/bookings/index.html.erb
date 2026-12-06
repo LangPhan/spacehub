@@ -1,0 +1,54 @@
+<div class="container py-4">
+  <h1 class="h2 fw-bold mb-4">Host Reservations</h1>
+
+  <% if @bookings.any? %>
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Space</th>
+              <th>Guest</th>
+              <th>Schedule</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th class="text-end">Manage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @bookings.each do |booking| %>
+              <tr>
+                <td>#<%= booking.id %></td>
+                <td class="fw-semibold"><%= booking.space.name %></td>
+                <td><%= booking.customer.full_name %></td>
+                <td class="small">
+                  <%= booking.start_time.strftime("%d %b %Y %H:%M") %> – <%= booking.end_time.strftime("%H:%M") %>
+                </td>
+                <td><%= format_money(booking.total_amount, booking.space.currency) %></td>
+                <td><span class="badge <%= booking_status_badge(booking.status) %>"><%= booking.status.humanize %></span></td>
+                <td><span class="badge <%= payment_status_badge(booking.payment_status) %>"><%= booking.payment_status.humanize %></span></td>
+                <td class="text-end">
+                  <div class="d-inline-flex gap-1">
+                    <% if booking.confirmed? %>
+                      <%= button_to "Complete", host_booking_path(booking, status: :completed), method: :patch, class: "btn btn-sm btn-outline-primary" %>
+                    <% end %>
+                    <% if booking.cancellable? %>
+                      <%= button_to "Cancel", host_booking_path(booking, status: :cancelled), method: :patch, class: "btn btn-sm btn-outline-danger" %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-4 d-flex justify-content-center">
+      <%== pagy_bootstrap_nav(@pagy) if @pagy.pages > 1 %>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state", icon: "bi-inbox", title: "No reservations yet", description: "Bookings made for your published spaces will appear here." %>
+  <% end %>
+</div>

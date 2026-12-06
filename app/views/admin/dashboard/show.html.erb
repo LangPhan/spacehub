@@ -1,0 +1,57 @@
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Platform Admin Analytics</h1>
+      <p class="text-muted mb-0">Marketplace-wide SQL reporting, user governance, and Sidekiq queue monitoring.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <%= link_to "Manage Users", admin_users_path, class: "btn btn-outline-primary btn-sm" %>
+      <%= link_to "Moderate Spaces", admin_spaces_path, class: "btn btn-outline-primary btn-sm" %>
+      <%= link_to "Sidekiq Web UI", "/admin/sidekiq", class: "btn btn-secondary text-white btn-sm", target: "_blank", rel: "noopener noreferrer" %>
+    </div>
+  </div>
+
+  <% summary = @analytics[:summary] %>
+  <div class="row g-3 mb-4">
+    <%= render "shared/kpi_card", label: "Platform GMV", value: format_money(summary[:total_revenue]), icon: "bi-graph-up-arrow", color: "success" %>
+    <%= render "shared/kpi_card", label: "Total Bookings", value: summary[:total_bookings], icon: "bi-calendar2-week", color: "primary" %>
+    <%= render "shared/kpi_card", label: "Published Spaces", value: summary[:active_spaces], icon: "bi-buildings", color: "secondary" %>
+    <%= render "shared/kpi_card", label: "Registered Users", value: @users_count, icon: "bi-people-fill", color: "info" %>
+  </div>
+
+  <%= render "shared/analytics_charts", analytics: @analytics %>
+
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-header bg-white py-3">
+      <h2 class="h6 fw-bold mb-0">Latest Marketplace Bookings</h2>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Space</th>
+            <th>Customer</th>
+            <th>Schedule</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Payment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_bookings.each do |b| %>
+            <tr>
+              <td>#<%= b.id %></td>
+              <td class="fw-semibold"><%= b.space.name %></td>
+              <td><%= b.customer.full_name %></td>
+              <td class="small text-muted"><%= b.start_time.strftime("%d %b %Y %H:%M") %></td>
+              <td><%= format_money(b.total_amount, b.space.currency) %></td>
+              <td><span class="badge <%= booking_status_badge(b.status) %>"><%= b.status.humanize %></span></td>
+              <td><span class="badge <%= payment_status_badge(b.payment_status) %>"><%= b.payment_status.humanize %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

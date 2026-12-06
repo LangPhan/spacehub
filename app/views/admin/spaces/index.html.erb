@@ -1,0 +1,43 @@
+<div class="container py-4">
+  <h1 class="h2 fw-bold mb-4">Moderate Marketplace Spaces</h1>
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Space</th>
+            <th>Host</th>
+            <th>City</th>
+            <th>Rate</th>
+            <th>Status</th>
+            <th class="text-end">Moderation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @spaces.each do |space| %>
+            <tr>
+              <td><%= link_to space.name, space_path(space), class: "fw-semibold text-decoration-none" %></td>
+              <td><%= space.host.full_name %></td>
+              <td><%= space.city %></td>
+              <td><%= format_money(space.hourly_rate, space.currency) %></td>
+              <td><span class="badge text-bg-<%= space.published? ? 'success' : 'secondary' %>"><%= space.status.humanize %></span></td>
+              <td class="text-end">
+                <%= form_with url: admin_space_path(space), method: :patch, local: true, class: "d-inline-flex gap-2 align-items-center" do %>
+                  <select name="status" class="form-select form-select-sm" style="width: auto;" aria-label="Status for <%= space.name %>">
+                    <% Space.statuses.each_key do |st| %>
+                      <option value="<%= st %>" <%= "selected" if space.status == st %>><%= st.humanize %></option>
+                    <% end %>
+                  </select>
+                  <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="mt-4 d-flex justify-content-center">
+    <%== pagy_bootstrap_nav(@pagy) if @pagy.pages > 1 %>
+  </div>
+</div>

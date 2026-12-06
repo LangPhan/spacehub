@@ -1,0 +1,60 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">My Listed Spaces</h1>
+      <p class="text-muted mb-0">Upload photos via CarrierWave + S3/local storage and manage availability.</p>
+    </div>
+    <%= link_to "List New Space", new_host_space_path, class: "btn btn-primary btn-sm" %>
+  </div>
+
+  <% if @spaces.any? %>
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Space</th>
+              <th>City</th>
+              <th>Category</th>
+              <th>Rate</th>
+              <th>Bookings</th>
+              <th>Status</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @spaces.each do |space| %>
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <img src="<%= space.image_url(:thumb) %>" alt="<%= space.name %>" width="64" height="44" class="rounded object-fit-cover">
+                    <div>
+                      <%= link_to space.name, space_path(space), class: "fw-semibold text-decoration-none" %>
+                      <div class="small text-muted">Capacity: <%= space.capacity %></div>
+                    </div>
+                  </div>
+                </td>
+                <td><%= space.city %></td>
+                <td><%= space.category_label %></td>
+                <td><%= format_money(space.hourly_rate, space.currency) %>/hr</td>
+                <td><%= space.bookings_count %></td>
+                <td><span class="badge text-bg-<%= space.published? ? 'success' : 'secondary' %>"><%= space.status.humanize %></span></td>
+                <td class="text-end">
+                  <div class="d-inline-flex gap-1">
+                    <%= link_to "Edit", edit_host_space_path(space), class: "btn btn-sm btn-outline-primary" %>
+                    <%= button_to "Delete", host_space_path(space), method: :delete, class: "btn btn-sm btn-outline-danger", form: { data: { turbo_confirm: "Delete #{space.name}?" } } %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="mt-4 d-flex justify-content-center">
+      <%== pagy_bootstrap_nav(@pagy) if @pagy.pages > 1 %>
+    </div>
+  <% else %>
+    <%= render "shared/empty_state", icon: "bi-building-add", title: "No spaces listed yet", description: "Create your first coworking space, boardroom, or studio to accept bookings.", cta_label: "Create Space", cta_path: new_host_space_path %>
+  <% end %>
+</div>

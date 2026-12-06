@@ -1,0 +1,26 @@
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Monthly Paid Revenue (SGD)</h2>
+      <%= area_chart analytics[:revenue_by_month], colors: ["#0f3d5e"], thousands: ",", prefix: "SGD ", empty: "No paid bookings yet" %>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Bookings by Status</h2>
+      <%= pie_chart analytics[:bookings_by_status], donut: true, colors: ["#059669", "#d97706", "#0284c7", "#dc2626"], empty: "No booking data" %>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Top Spaces by Revenue</h2>
+      <%= bar_chart analytics[:top_spaces_by_revenue], colors: ["#0d9488"], prefix: "SGD ", empty: "No revenue data" %>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+      <h2 class="h6 fw-bold mb-3">Reservations by City</h2>
+      <%= column_chart analytics[:bookings_by_city], colors: ["#0f3d5e"], empty: "No city data" %>
+    </div>
+  </div>
+</div>

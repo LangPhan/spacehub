@@ -1,0 +1,55 @@
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h1 class="h2 fw-bold mb-1">Host Analytics Dashboard</h1>
+      <p class="text-muted mb-0">SQL aggregate KPIs cached in Redis &amp; visualized with Chartkick.</p>
+    </div>
+    <div class="d-flex gap-2">
+      <%= link_to "Manage Spaces", host_spaces_path, class: "btn btn-outline-primary btn-sm" %>
+      <%= link_to "List New Space", new_host_space_path, class: "btn btn-primary btn-sm" %>
+    </div>
+  </div>
+
+  <% summary = @analytics[:summary] %>
+  <div class="row g-3 mb-4">
+    <%= render "shared/kpi_card", label: "Total Revenue", value: format_money(summary[:total_revenue]), icon: "bi-currency-dollar", color: "success" %>
+    <%= render "shared/kpi_card", label: "Total Bookings", value: summary[:total_bookings], icon: "bi-calendar-check", color: "primary" %>
+    <%= render "shared/kpi_card", label: "Active Spaces", value: summary[:active_spaces], icon: "bi-building", color: "secondary" %>
+    <%= render "shared/kpi_card", label: "Average Rating", value: "#{summary[:average_rating]} / 5", icon: "bi-star-fill", color: "warning" %>
+  </div>
+
+  <%= render "shared/analytics_charts", analytics: @analytics %>
+
+  <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+      <h2 class="h6 fw-bold mb-0">Recent Reservations</h2>
+      <%= link_to "View All", host_bookings_path, class: "btn btn-sm btn-link text-decoration-none" %>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Space</th>
+            <th>Guest</th>
+            <th>Schedule</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_bookings.each do |b| %>
+            <tr>
+              <td>#<%= b.id %></td>
+              <td class="fw-semibold"><%= b.space.name %></td>
+              <td><%= b.customer.full_name %></td>
+              <td class="small text-muted"><%= b.start_time.strftime("%d %b %Y %H:%M") %></td>
+              <td><%= format_money(b.total_amount, b.space.currency) %></td>
+              <td><span class="badge <%= booking_status_badge(b.status) %>"><%= b.status.humanize %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
