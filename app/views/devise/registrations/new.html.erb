@@ -1,0 +1,55 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h1 class="h3 fw-bold mb-1">Create Your SpaceHub Account</h1>
+        <p class="text-muted small mb-4">Join as a workspace member or list spaces as a host.</p>
+
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+          <%= render "devise/shared/error_messages", resource: resource %>
+
+          <div class="mb-3">
+            <%= f.label :full_name, class: "form-label small fw-semibold" %>
+            <%= f.text_field :full_name, autofocus: true, class: "form-control", required: true %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :email, class: "form-label small fw-semibold" %>
+            <%= f.email_field :email, autocomplete: "email", class: "form-control", required: true %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :phone, "Phone (optional)", class: "form-label small fw-semibold" %>
+            <%= f.telephone_field :phone, class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <label for="user_account_type" class="form-label small fw-semibold">I want to</label>
+            <select id="user_account_type" name="user[account_type]" class="form-select">
+              <option value="customer">Book coworking &amp; event spaces (Member)</option>
+              <option value="host">List &amp; manage my spaces (Host)</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :password, class: "form-label small fw-semibold" %>
+            <%= f.password_field :password, autocomplete: "new-password", class: "form-control", required: true, minlength: 8 %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :password_confirmation, class: "form-label small fw-semibold" %>
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", required: true %>
+          </div>
+
+          <div class="d-grid">
+            <%= f.submit "Create Account", class: "btn btn-primary fw-semibold" %>
+          </div>
+        <% end %>
+
+        <div class="text-center mt-3 small">
+          Already registered? <%= link_to "Sign in", new_session_path(resource_name), class: "fw-semibold text-decoration-none" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

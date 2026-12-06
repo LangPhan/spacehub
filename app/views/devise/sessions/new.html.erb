@@ -1,0 +1,48 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h1 class="h3 fw-bold mb-1">Welcome Back</h1>
+        <p class="text-muted small mb-4">Sign in to book spaces, manage listings, or view analytics.</p>
+
+        <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+          <div class="mb-3">
+            <%= f.label :email, class: "form-label small fw-semibold" %>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", required: true %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :password, class: "form-label small fw-semibold" %>
+            <%= f.password_field :password, autocomplete: "current-password", class: "form-control", required: true %>
+          </div>
+
+          <% if devise_mapping.rememberable? %>
+            <div class="form-check mb-3">
+              <%= f.check_box :remember_me, class: "form-check-input" %>
+              <%= f.label :remember_me, class: "form-check-label small" %>
+            </div>
+          <% end %>
+
+          <div class="d-grid mb-3">
+            <%= f.submit "Sign In", class: "btn btn-primary fw-semibold" %>
+          </div>
+        <% end %>
+
+        <% if Rails.env.development? %>
+          <div class="bg-light border rounded-3 p-3 mt-2">
+            <div class="small fw-bold text-muted mb-2">Quick Demo Credentials (Development)</div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-outline-primary" data-demo-email="customer@spacehub.io" data-demo-password="Password123!">Customer</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-demo-email="host@spacehub.io" data-demo-password="Password123!">Host</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" data-demo-email="admin@spacehub.io" data-demo-password="Password123!">Admin</button>
+            </div>
+          </div>
+        <% end %>
+
+        <div class="text-center mt-3 small">
+          Don't have an account? <%= link_to "Create one", new_registration_path(resource_name), class: "fw-semibold text-decoration-none" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
